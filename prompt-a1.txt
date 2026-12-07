@@ -1,0 +1,41 @@
+Rewrite exactly two files: game/src/art.js and game/src/scenes.js. Nothing else. Keep the same exports (art object with keys keepers_room, lamp_room, signal_room, keeper; renderArt(id, container); scenes object). Do not change any game logic.
+
+## art.js: paint the rooms at 1280x610
+
+Every room SVG uses viewBox="0 0 1280 610" and preserveAspectRatio="none", fills the full width, and is drawn with layered gradients and real shapes (no flat rectangles). Palette: void #070c16, wall navy #0d1a2e -> #17263d, stone #1d2c44, brass #d8a95b, brass bright #f0c975, lamp warm #ffd9a0, storm cyan #9fd4ff, wood #3a2418 / #55351f, parchment #e6dcc6.
+
+### keepers_room
+- Back wall 0,0 1280x470 with a vertical gradient, irregular stone courses drawn as one <path> of jittered horizontal joints at 7% white opacity, plus soft darkening at the corners.
+- Floor 0,470 1280x140 in dark wood: horizontal planks with converging perspective seams and a worn oval rug at 520..900.
+- Storm window at x 520..760, y 60..320: arched wooden frame, mullions, inside it a sea horizon with a distant ship silhouette, diagonal rain streaks, a lightning glow layer with a CSS animation (class="lightning").
+- Iron bed at x 80..360, y 380..520: brass frame posts with finials, dark mattress, crumpled pale pillow drawn as a path, folded blanket.
+- Iron stove at x 380..470, y 400..520: rounded body, legs, a door with glowing ember gradient and a chimney pipe to the wall.
+- Desk at x 860..1090, y 380..520: wooden top with grain lines, legs, an open logbook (two pages, ruled lines, a brass clasp) and a small oil lamp with a warm glow.
+- Heavy tower door at x 1140..1260, y 180..540: plank door, iron bands, brass ring handle, a keyhole plate.
+- A warm light pool on the floor under the desk, dark foreground shadow band at the bottom.
+
+### lamp_room
+- Curved tower interior: vertical gradient wall, subtle radial sheen at the centre, stone blocks, an iron ladder rail on the left.
+- The great lamp at x 560..760, y 90..420: brass base ring, 12 glass panes as polygons with a cool blue glass gradient, a central lens, a crown vent. Add class="lamp-glow" to a large radial-gradient circle behind it, dim by default.
+- Tool locker x 120..260, y 330..520: metal cabinet, vent slots, a hasp and padlock.
+- Fuel valve x 790..870, y 350..430: brass wheel with five spokes on a pipe that runs to the lamp.
+- Stairs down x 20..140, y 380..560 (dark opening with two visible steps), stairs to the signal room x 1150..1270, y 330..540.
+
+### signal_room
+- Brick cellar wall, a run of cables along the ceiling, a hanging bulb with a weak glow, a dark foreground.
+- Battery cabinet x 80..260, y 240..520: glass cells visible behind a grille.
+- Patch panel x 900..1130, y 200..470: brass sockets in two rows, a loose red cable on the floor.
+- Telegraph bench x 500..760, y 340..500: brass key with a knob, a dial with a pointer, a small plate.
+
+### keeper
+viewBox="0 0 240 460": a front-three-quarter illustrated keeper, 230px tall standing: long slate-blue storm coat with a centre seam and fold shadows, leather collar and cuffs, flat cap, weathered face with a grey beard, dot eyes, nose line, dark boots, right hand holding a lantern with a warm radial glow at his side (id="keeper-lantern", id="arm-right" on that arm, the lantern glow as a separate circle class="lantern-glow").
+
+## scenes.js: hotspots on the objects
+
+Rewrite the hotspots of each scene to exactly these rectangles (x,y,w,h) so each sits on its object, keeping the same ids, labels, targets and the existing import and shape:
+
+keepers_room: bunk 'Under the Bunk' 180,400,140,70; window 'The Storm' 520,60,240,260; stove 'The Stove' 380,400,90,120; desk 'The Logbook' 880,370,160,80; door_lamp 'To the Tower' 1140,180,120,360 target lamp_room.
+lamp_room: locker 'Tool Locker' 120,330,140,190; lamp 'Great Lamp' 560,90,200,330; valve 'Fuel Valve' 790,350,80,80; door_keepers 'Back Down' 20,380,120,180 target keepers_room; door_signal 'To Signal Room' 1150,330,120,210 target signal_room.
+signal_room: cabinet 'Battery Cabinet' 80,240,180,280; panel 'Patch Panel' 900,200,230,270; telegraph 'Telegraph' 500,340,260,160; door_lamp_up 'To Lamp Room' 20,120,130,210 target lamp_room.
+
+Print the two file names and a one-line description of what changed. Do not run the game.

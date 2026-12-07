@@ -1,0 +1,6 @@
+In game/style.css only, fix the inventory strip so item names are never clipped by the bottom of the window.
+
+- #inventory-strip: keep flex 0 0 96px, add align-items: center, gap 10px, padding 0 18px, and position: relative.
+- .inventory-item: keep 74x74 with the brass border, but put the name inside the slot area rather than below it: .inventory-item { position: relative; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; padding-top: 6px; } and .inventory-item::after { content: attr(data-name); position: static; font: 8px Inter, "Segoe UI", system-ui, sans-serif; letter-spacing: .08em; text-transform: uppercase; color: #9fb0c8; max-width: 68px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+That is the whole change: nothing else in the file, no .js edits. Print only the file name.

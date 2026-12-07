@@ -1,0 +1,334 @@
+html, body {
+  margin: 0;
+  height: 100%;
+  overflow: hidden;
+  background: #070c16;
+  color: #e6dcc6;
+  font-family: "Iowan Old Style", "Palatino Linotype", Georgia, serif;
+}
+
+#game-container {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+}
+
+#hud-top {
+  flex: 0 0 54px;
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  padding: 0 20px;
+  background: linear-gradient(#0b1524, #070c16);
+  border-bottom: 1px solid rgba(216,169,91,.35);
+}
+
+.game-title {
+  font-size: 13px;
+  letter-spacing: .32em;
+  color: #f0c975;
+  font-family: Inter, "Segoe UI", system-ui, sans-serif;
+  font-weight: 600;
+}
+
+#progress-text {
+  font-size: 11px;
+  letter-spacing: .22em;
+  color: #9fd4ff;
+  text-transform: uppercase;
+  margin-left: auto;
+}
+
+.progress-track {
+  width: 150px;
+  height: 4px;
+  background: rgba(255,255,255,.12);
+  border-radius: 2px;
+}
+
+.progress-track i {
+  display: block;
+  height: 100%;
+  width: 16%;
+  background: linear-gradient(90deg, #d8a95b, #f0c975);
+}
+
+#scene-viewport {
+  position: relative;
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow: hidden;
+  background: #060a12;
+}
+
+#scene-background,
+#character-layer,
+#scene-hotspots {
+  position: absolute;
+  inset: 0;
+}
+
+#scene-background svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+#character-layer {
+  display: flex;
+  align-items: flex-end;
+  justify-content: flex-start;
+  padding: 0 0 3% 31%;
+  pointer-events: none;
+}
+
+#character-layer svg {
+  height: 72%;
+  width: auto;
+  display: block;
+}
+
+#character-layer::after {
+  content: '';
+  position: absolute;
+  left: 29%;
+  bottom: 2%;
+  width: 230px;
+  height: 26px;
+  border-radius: 50%;
+  background: radial-gradient(ellipse at center, rgba(0,0,0,.55), transparent 70%);
+}
+
+.vignette,
+#vignette {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: radial-gradient(120% 90% at 50% 45%, transparent 55%, rgba(3,6,12,.85) 100%);
+}
+
+#film-grain {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: .05;
+  background-image: repeating-radial-gradient(circle at 30% 30%, #fff 0 1px, transparent 1px 3px);
+  mix-blend-mode: overlay;
+}
+
+.hotspot {
+  position: absolute;
+  cursor: pointer;
+  border: 1px solid rgba(216,169,91,0);
+  border-radius: 6px;
+  transition: background .18s, border-color .18s;
+}
+
+.hotspot:hover {
+  background: rgba(216,169,91,.12);
+  border-color: rgba(240,201,117,.75);
+  box-shadow: 0 0 0 1px rgba(240,201,117,.25) inset, 0 0 18px rgba(240,201,117,.18);
+}
+
+.hotspot-label {
+  position: absolute;
+  left: 0;
+  top: -20px;
+  bottom: auto;
+  white-space: nowrap;
+  font: 9px/1.4 Inter, "Segoe UI", system-ui, sans-serif;
+  letter-spacing: .16em;
+  text-transform: uppercase;
+  color: #f0c975;
+  background: rgba(7,12,22,.82);
+  border: 1px solid rgba(216,169,91,.4);
+  border-radius: 3px;
+  padding: 2px 6px;
+}
+
+.rain-streak {
+  position: absolute;
+  top: -10%;
+  width: 1px;
+  height: 14%;
+  background: linear-gradient(transparent, rgba(159,212,255,.5));
+  animation: rain-fall linear infinite;
+}
+
+@keyframes rain-fall {
+  to {
+    transform: translateY(120vh);
+  }
+}
+
+#dialogue-box {
+  flex: 0 0 92px;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 0 20px;
+  background: linear-gradient(#0b1524, #080e1a);
+  border-top: 1px solid rgba(216,169,91,.35);
+}
+
+#portrait {
+  width: 68px;
+  height: 68px;
+  border: 2px solid #d8a95b;
+  border-radius: 4px;
+  background: radial-gradient(circle at 50% 35%, #2a3b52, #101a2b);
+  flex: 0 0 auto;
+}
+
+#speaker-name {
+  font: 10px Inter, sans-serif;
+  letter-spacing: .26em;
+  color: #f0c975;
+  margin-bottom: 4px;
+}
+
+#dialogue-text {
+  font: 15px/1.5 serif;
+  color: #e6dcc6;
+  max-width: 1000px;
+}
+
+.typewriter-char {
+  opacity: 1;
+}
+
+#inventory-strip {
+  flex: 0 0 96px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 0 18px;
+  position: relative;
+  background: linear-gradient(#0d1118, #0a0f17);
+  border-top: 1px solid rgba(216,169,91,.35);
+}
+
+.inventory-item {
+  width: 74px;
+  height: 74px;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  padding-top: 6px;
+  font-size: 26px;
+  background: linear-gradient(#122032, #0b1420);
+  border: 2px solid rgba(216,169,91,.45);
+  border-radius: 4px;
+  cursor: pointer;
+  transition: transform .15s, border-color .15s;
+}
+
+.inventory-item:hover {
+  transform: translateY(-3px);
+  border-color: #f0c975;
+}
+
+.inventory-item.selected {
+  border-color: #f0c975;
+  box-shadow: 0 0 14px rgba(240,201,117,.55);
+}
+
+.inventory-item::after {
+  content: attr(data-name);
+  position: static;
+  font: 8px Inter, "Segoe UI", system-ui, sans-serif;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+  color: #9fb0c8;
+  max-width: 68px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+#title-card {
+  position: fixed;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  background: radial-gradient(circle at 50% 45%, rgba(15,26,44,.96), rgba(4,7,13,.99));
+  z-index: 20;
+  text-align: center;
+}
+
+#title-card h1 {
+  font: 46px Inter, "Segoe UI", system-ui, sans-serif;
+  letter-spacing: .22em;
+  color: #f0c975;
+  margin: 0;
+}
+
+#title-card p {
+  color: #9fb0c8;
+  font: 15px serif;
+}
+
+#start-button {
+  font: 12px Inter, sans-serif;
+  letter-spacing: .3em;
+  padding: 12px 34px;
+  color: #070c16;
+  background: linear-gradient(#f0c975, #d8a95b);
+  border: none;
+  border-radius: 3px;
+  cursor: pointer;
+}
+
+.hidden {
+  display: none !important;
+}
+
+#win-screen {
+  position: fixed;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  background: rgba(4,7,13,.94);
+  z-index: 30;
+  text-align: center;
+  color: #e6dcc6;
+}
+
+#telegraph-ui {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 18px;
+  background: rgba(4,7,13,.9);
+  z-index: 25;
+}
+
+#telegraph-display {
+  font: 28px monospace;
+  letter-spacing: .3em;
+  color: #f0c975;
+}
+
+#telegraph-controls button {
+  font: 12px Inter, sans-serif;
+  letter-spacing: .3em;
+  padding: 12px 34px;
+  color: #070c16;
+  background: linear-gradient(#f0c975, #d8a95b);
+  border: none;
+  border-radius: 3px;
+  cursor: pointer;
+}

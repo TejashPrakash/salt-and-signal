@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>SALT &amp; SIGNAL</title>
+  <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+<div id="game-container">
+  <header id="hud-top">
+    <span class="game-title">SALT &amp; SIGNAL</span>
+    <span id="progress-text">THE SIGNAL - step 1 of 6</span>
+    <div id="progress-bar" class="progress-track"><i></i></div>
+  </header>
+  <div id="scene-viewport">
+    <div id="scene-background"></div>
+    <div id="character-layer"></div>
+    <div id="scene-hotspots"></div>
+    <div id="vignette"></div>
+    <div id="film-grain"></div>
+  </div>
+  <div id="dialogue-box">
+    <div id="portrait"></div>
+    <div id="dialogue-content">
+      <div id="speaker-name">KEEPER</div>
+      <div id="dialogue-text"></div>
+    </div>
+  </div>
+  <div id="inventory-strip"></div>
+  <div id="title-card">
+    <h1>SALT &amp; SIGNAL</h1>
+    <p>The station is dark. One last signal to send before the dawn.</p>
+    <button id="start-button">START</button>
+  </div>
+  <div id="win-screen" class="hidden"></div>
+  <div id="telegraph-ui" class="hidden">
+    <div id="telegraph-display"></div>
+    <div id="telegraph-controls">
+      <button id="telegraph-key">TAP KEY</button>
+      <button id="close-telegraph">CLOSE</button>
+    </div>
+  </div>
+</div>
+<script type="module" src="./src/main.js"></script>
+</body>
+</html>

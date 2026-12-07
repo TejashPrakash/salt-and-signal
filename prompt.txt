@@ -1,0 +1,65 @@
+You are building a complete point-and-click adventure game that runs offline in a desktop browser from static files.
+
+Work ONLY inside the game/ directory. Do not touch main.ts, serve.ts, shots.json, vendor/, LICENSE, or anything else in this repository. Do not run git commands. Do not use the network, no CDN links, no external fonts, no external images. Every asset must be CSS, inline SVG, canvas drawing, or a data: URI.
+
+## The game: "SALT & SIGNAL"
+
+A hand-painted point-and-click puzzle game set in a storm-battered signal station on a small island. The player is the relief keeper, arriving to find the station dark, the previous keeper gone, and one last signal to send before the supply boat leaves at dawn.
+
+Three rooms/scenes, connected by a scene transition:
+1. THE KEEPER'S ROOM (starting scene): a painted room with a window showing rain and a distant ship, a desk with a logbook, a wall hook, a bunk, an iron stove.
+2. THE LAMP ROOM (top of the tower): the great lamp housing, a fuel valve, a cracked lens, a tool locker.
+3. THE SIGNAL ROOM (below the stairs): a brass telegraph/radio set, a battery cabinet, a cable patch panel.
+
+## Required on-screen elements (these matter most - they are what the judge sees in screenshots)
+
+- A painted scene filling the window: background art drawn with CSS gradients and SVG shapes, NOT flat rectangles of colour. Rain streaks animating, a hint of light, depth layers.
+- A character standing in the scene: the keeper, drawn as an illustrated SVG figure (coat, cap, lantern in hand), that reacts (turns to look at a hotspot, raises the lantern).
+- At least THREE clearly usable hotspots visible in the current scene at all times: distinct illustrated objects that glow/highlight on hover with a hand cursor and a small label on hover.
+- A dialogue line: a character portrait box at the bottom with the keeper's name and a line of dialogue that updates as the player interacts.
+- An inventory strip with at least TWO objects collected and shown as illustrated icons with names, that can be selected and used on hotspots.
+
+## Puzzle chain (must be completable, solvable by a first-time player in about five minutes)
+
+1. In the keeper's room, take the BRASS KEY from under the bunk pillow (or the wall hook).
+2. The BRASS KEY opens the tool locker in the lamp room, which holds the SPARE WICK.
+3. Fit the SPARE WICK into the great lamp; then the fuel valve can be turned (it needs the wick first) to light the lamp.
+4. In the signal room, the radio needs power: take the BATTERY from the battery cabinet (it is dead), and the CABLE from the patch panel.
+5. Connect the CABLE between the radio and the lamp's dynamo circuit (after the lamp is lit), then insert the BATTERY - this powers the telegraph.
+6. Use the telegraph to send the signal (a small letter-dial or key-tapping minigame: type the word "AMBER" or click the key in a rhythm shown on screen). Sending it wins.
+
+Show the puzzle state to the player: unlit lamp looks unlit, lit lamp glows with volumetric light, the telegraph reads "NO POWER" until powered. Every failed or partial use gives a specific dialogue line explaining WHY (never a dead end, never "nothing happens").
+
+## Structure (keep files small, one clear job each, descriptive names)
+
+- game/index.html - the page, the HUD regions, the scene mount points
+- game/style.css - the painted look, layout, animation
+- game/src/main.js - boot, game loop, wiring
+- game/src/state.js - game state and the item/puzzle graph
+- game/src/scenes.js - the three scene definitions, hotspots, geometry
+- game/src/art.js - the SVG art builders for rooms, character and items
+- game/src/inventory.js - inventory strip rendering and selection
+- game/src/dialogue.js - dialogue box, lines, small typewriter reveal
+- game/src/interactions.js - hotspot click handling, item use, puzzle rules
+- game/src/telegraph.js - the signal-sending minigame
+- game/src/ending.js - the win screen (and a gentle hint system)
+
+All modules are ES modules imported by index.html as <script type="module" src="./src/main.js">. No classic scripts. No libraries.
+
+## Feel and polish
+
+- Every hotspot has hover state, a click sound simulated with the WebAudio API (tiny oscillator blips only, no files), and a smooth 120-200ms transition.
+- The keeper walks/turns with CSS transform transitions.
+- A subtle vignette and film grain overlay for the painted look.
+- A hint system: after 45 seconds idle, the dialogue box offers a nudge towards the next unsolved step.
+- Keyboard support: 1-3 select hotspots, I toggles the inventory, Escape closes the inventory.
+- Progress line at the top: "THE SIGNAL - step 3 of 6" so screenshots read as a game with progress.
+- A title card on load with the game name, a START button and one line of premise.
+
+## Quality bar
+
+- No placeholder text, no TODOs, no "lorem ipsum". Real written dialogue in the voice of a 1930s island signal keeper.
+- The game must be completable end to end with no console errors.
+- Test it mentally: every item you tell the player to collect must exist and be obtainable.
+
+When you are done, print a short summary of the files you wrote and the exact click path that completes the game.
