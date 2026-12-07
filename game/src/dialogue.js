@@ -1,3 +1,7 @@
+export function formatLine(text) {
+    return text.trim().replace(/\s+/g, ' ');
+}
+
 const textEl = document.getElementById('dialogue-text');
 const nameEl = document.getElementById('speaker-name');
 let dialogueTimeout;
